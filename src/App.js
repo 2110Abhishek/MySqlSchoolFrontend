@@ -1,23 +1,24 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import AddSchool from './components/AddSchoolForm';
+import SchoolList from './components/ShowSchools';
 import './App.css';
 
 function App() {
+  const [refreshList, setRefreshList] = useState(0);
+
+  const handleSchoolAdded = () => {
+    setRefreshList(prev => prev + 1);
+  };
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h1>School Management System</h1>
       </header>
+      <main>
+        <AddSchool onSchoolAdded={handleSchoolAdded} />
+        <SchoolList key={refreshList} />
+      </main>
     </div>
   );
 }
